@@ -20,11 +20,21 @@ En mapas que el modelo nunca vio generalizan mejor la **Regresión Lineal** (R²
 Logística** (F1 0,393). Por eso la app usa el Random Forest en mapas con datos y la lineal o la logística
 en mapas sin datos.
 
+### Situación actual del juego
+
+Los mobs llegan hoy hasta ~nivel 61, así que desde el nivel ~70 la EXP/h se aplana. La app lo tiene en cuenta:
+- a niveles altos, la búsqueda de «mejores mapas» baja su límite inferior para tener al menos 10 candidatos;
+- en mapas sin datos, la lineal y la logística reciben como mucho el último nivel con ≥ 100 jugadores medidos
+  (hoy el 69), para no extrapolar hacia arriba;
+- el catálogo excluye jump quests y mapas de solo jefe.
+
+Si el juego añade mobs más fuertes, hay que reentrenar con datos nuevos.
+
 ## Estructura
 
 ```
 data/raw/           datos originales (no se modifican)
-data/processed/     dataset.csv (13 361 filas) y catalogo_mapas.csv (220 mapas)
+data/processed/     dataset.csv (13 361 filas) y catalogo_mapas.csv (212 mapas)
 notebooks/          01 dataset · 02 EDA · 03 regresión · 04 clasificación (ya ejecutados)
 models/             modelos entrenados (.joblib, Pipeline de scikit-learn)
 informe/capturas/   gráficos para el informe

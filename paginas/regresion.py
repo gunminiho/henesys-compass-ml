@@ -2,7 +2,7 @@
 import numpy as np
 import streamlit as st
 
-from utils import cargar_datos, cargar_modelos, confianza, fila_entrada, formulario
+from utils import cargar_datos, cargar_modelos, confianza, fila_entrada, formulario, nivel_tope_lineal
 
 st.title("🍁 ¿Cuánta EXP ganaré en este mapa?")
 st.caption("Modelo de regresión entrenado con EXP/h real de jugadores de MapleStory Classic (datos: MCWO).")
@@ -14,12 +14,14 @@ m, clase, job, modo_entrenamiento, nivel, pulsado = formulario(catalogo, dataset
 
 if pulsado:
     X = fila_entrada(m, clase, job, modo_entrenamiento, nivel)
+    # la lineal no sabe que la EXP/h se aplana a niveles altos: se le pasa como mucho el último nivel con datos
+    X_lineal = fila_entrada(m, clase, job, modo_entrenamiento, min(nivel, nivel_tope_lineal(dataset)))
     # Mapa con datos → Random Forest (el mejor en mapas conocidos).
     # Mapa sin datos → Regresión Lineal (generaliza mejor a mapas nuevos; ver notebook 03, sección 6).
     if m["con_datos"]:
         modelo, nombre = modelos["regresion"], modelos["info_reg"]["modelo"]
     else:
-        modelo, nombre = modelos["regresion_lineal"], "Regresión Lineal"
+        modelo, nombre, X = modelos["regresion_lineal"], "Regresión Lineal", X_lineal
     exp_h = float(np.expm1(modelo.predict(X)[0]))
     conf, n = confianza(m, dataset, clase, job, modo_entrenamiento, nivel)
     mae = modelos["info_reg"]["metricas"]["MAE (EXP/h)"]

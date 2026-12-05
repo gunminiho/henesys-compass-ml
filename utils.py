@@ -35,6 +35,27 @@ def jobs_por_clase(dataset):
     return dataset.groupby("clase")["job"].unique().apply(sorted).to_dict()
 
 
+def nivel_tope_lineal(dataset, minimo=100):
+    """Último nivel_central con al menos `minimo` jugadores medidos (hoy, 69). Por encima, la EXP/h real se
+    aplana (los mobs del juego llegan hasta ~nivel 61), pero la regresión lineal/logística seguiría
+    extrapolando hacia arriba: en mapas sin datos se les pasa como mucho este nivel."""
+    n = dataset["nivel_central"].value_counts()
+    return int(n[n >= minimo].index.max())
+
+
+def mapas_candidatos(catalogo, nivel, minimo=10):
+    """Mapas razonables para entrenar a ese nivel: mobs de hasta 12 niveles por encima y hasta 20 por debajo.
+    Hoy los mobs del juego llegan hasta ~nivel 61, así que a niveles altos ese rango se queda casi vacío:
+    entonces se baja el límite inferior hasta tener `minimo` mapas (los de mobs más fuertes que hay)."""
+    alcanzables = catalogo[catalogo["nivel_mob"] <= nivel + 12]
+    if alcanzables.empty:
+        return alcanzables
+    piso = nivel - 20
+    if (alcanzables["nivel_mob"] >= piso).sum() < minimo:
+        piso = alcanzables["nivel_mob"].nlargest(minimo).min()
+    return alcanzables[alcanzables["nivel_mob"] >= piso]
+
+
 def nombres_mcwo(mapa_row):
     """Los dos nombres con que puede aparecer el mapa en los datos de jugadores."""
     return {mapa_row["mapa"], f'{mapa_row["calle"]}, {mapa_row["mapa"]}'}

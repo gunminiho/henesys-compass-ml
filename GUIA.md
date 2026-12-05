@@ -43,7 +43,7 @@ proyecto-final-ml/
 │   └── tabla_exp.json           EXP necesaria para subir cada nivel (la usa la app)
 ├── data/processed/              lo que generan los notebooks
 │   ├── dataset.csv              la tabla para entrenar (13 361 filas × 13 columnas)
-│   └── catalogo_mapas.csv       los 220 mapas con mobs (sin los de eventos) (los usa la app)
+│   └── catalogo_mapas.csv       los 212 mapas de entrenamiento (sin eventos, jump quests ni mapas de jefe) (los usa la app)
 ├── notebooks/
 │   ├── 01_construir_dataset.ipynb
 │   ├── 02_eda.ipynb
@@ -267,6 +267,16 @@ Se abre en `http://localhost:8501`.
    (227 filas, el 1,7 %).
 5. **Niveles altos:** solo hay datos hasta el nivel ~88; la app no deja elegir más.
 6. **Mapas nuevos:** la clasificación generaliza poco a mapas sin datos (F1 0,39).
+7. **El techo de mobs del juego:** hoy los mobs llegan hasta ~nivel 61, así que desde el nivel ~70 la EXP/h
+   **se aplana** (+7 %, +5 % por tramo) y por encima del 76 hay muy pocos jugadores medidos (41). Lo que hicimos:
+   - «Mejores mapas»: el rango de búsqueda (mobs de −20 a +12 niveles) se adapta. Si a niveles altos quedan
+     menos de 10 mapas, se baja el límite inferior hasta tener 10 (`utils.mapas_candidatos`).
+   - La regresión lineal y la logística, que se usan en mapas sin datos, no saben del techo: seguirían
+     subiendo (a nivel 83 la lineal daba +27 % sobre lo real). Se les pasa como mucho el último nivel con
+     ≥ 100 jugadores, hoy el 69 (`utils.nivel_tope_lineal`).
+   - El catálogo quita los mapas que no son de entrenamiento: jump quests con mobs que no dan EXP y mapas de
+     solo jefe (8 mapas; ninguno tenía mediciones).
+   - Si el juego añade mobs más fuertes, hay que **reentrenar** con datos nuevos (*data drift*).
 
 ## Frases clave para la exposición
 1. «Cada fila es un jugador real: 13 361 mediciones de 123 mapas.»
@@ -274,3 +284,5 @@ Se abre en `http://localhost:8501`.
 3. «El Random Forest predice la EXP/h con un error medio de ±10 000 EXP/h y supera al método de medianas.»
 4. «Con clases desbalanceadas, la accuracy engaña: un modelo que dice siempre "no" tiene 83 %.»
 5. «El mejor modelo depende del uso: en mapas sin datos generaliza mejor la regresión lineal, y la app elige el adecuado.»
+6. «La EXP/h se aplana desde el nivel ~70 porque el juego aún no tiene mobs de más de nivel 61: el modelo
+   aprende la situación actual del juego y adaptamos la app para no extrapolar más allá.»

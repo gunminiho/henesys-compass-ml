@@ -35,7 +35,6 @@ id,mapa,calle,region,mobs,n_mobs,nivel_mob,hp_mob,exp_mob,con_datos
 10001070,The Rain-Forest East of Henesys,Victoria Road,Victoria Island,"Pig (nv 7) ×5, Ribbon Pig (nv 10) ×4",9,8.333333333333334,147.55555555555554,15.666666666666666,True
 10001080,The Forest East of Henesys,Victoria Road,Victoria Island,"Snail (nv 1) ×7, Blue Snail (nv 2) ×3, Shroom (nv 3) ×2, Red Snail (nv 4) ×6, Slime (nv 6) ×7, Pig (nv 7) ×15, Orange Mushroom (nv 8) ×6, Ribbon Pig (nv 10) ×11, Blue Mushroom (nv 19) ×2",59,6.5423728813559325,121.23728813559322,12.440677966101696,False
 10001081,The Blue Mushroom Forest,Hidden Street,Victoria Island,"Blue Snail (nv 2) ×7, Red Snail (nv 4) ×1, Slime (nv 6) ×8, Blue Mushroom (nv 19) ×16",32,11.5625,213.03125,21.625,False
-10001082,Utah's Pig Farm,Hidden Street,Victoria Island,Super Ribbon Pig (nv 200) ×28,28,200.0,9999.0,0.0,False
 10001090,The Road to the Dungeon,Warning Street,Victoria Island,"Blue Snail (nv 2) ×4, Shroom (nv 3) ×10, Red Snail (nv 4) ×2, Slime (nv 6) ×6, Pig (nv 7) ×2, Orange Mushroom (nv 8) ×2, Ribbon Pig (nv 10) ×7, Blue Mushroom (nv 19) ×11, Iron Hog (nv 28) ×2",46,9.717391304347826,180.43478260869566,18.304347826086957,False
 10001100,Henesys Dungeon Entrance,Warning Street,Victoria Island,"Slime (nv 6) ×14, Green Mushroom (nv 14) ×9, Blue Mushroom (nv 19) ×5, Iron Hog (nv 28) ×3, Lupin (nv 37) ×4, Stone Golem (nv 56) ×3",38,18.55263157894737,733.6578947368421,41.0,False
 10001101,The Breathing Rock,Hidden Street,Victoria Island,"Blue Mushroom (nv 19) ×12, Fairy 4 (nv 29) ×2, Lupin (nv 37) ×6, Stone Golem (nv 56) ×4",24,30.5,1410.0833333333333,69.91666666666667,False
@@ -58,7 +57,6 @@ id,mapa,calle,region,mobs,n_mobs,nivel_mob,hp_mob,exp_mob,con_datos
 10002032,"Dungeon, Southern Forest II",Victoria Road,Victoria Island,"Slime (nv 6) ×11, Green Mushroom (nv 14) ×16",27,10.74074074074074,184.92592592592592,20.296296296296298,True
 10002033,"Dungeon, Southern Forest III",Victoria Road,Victoria Island,"Slime (nv 6) ×10, Green Mushroom (nv 14) ×16",26,10.923076923076923,187.6153846153846,20.615384615384617,True
 10002034,"Dungeon, Southern Forest IV",Victoria Road,Victoria Island,"Slime (nv 6) ×2, Green Mushroom (nv 14) ×9, Blue Mushroom (nv 19) ×1, Horny Mushroom (nv 22) ×13",25,17.72,316.32,33.04,True
-10002043,The Forest of Patience Step 4,Hidden Street,Victoria Island,Super Jr. Necki (nv 200) ×18,18,200.0,9999.0,0.0,False
 10002050,The Field Up North of Ellinia,Victoria Road,Victoria Island,"Snail (nv 1) ×10, Stump (nv 5) ×12, Slime (nv 6) ×16",38,4.368421052631579,102.26315789473684,8.736842105263158,False
 10002060,The Tree That Grew I,Victoria Road,Victoria Island,"Stump (nv 5) ×8, Slime (nv 6) ×22, Dark Stump (nv 11) ×10",40,7.05,148.85,13.85,False
 10002061,The Tree That Grew II,Victoria Road,Victoria Island,"Stump (nv 5) ×28, Slime (nv 6) ×30, Dark Stump (nv 11) ×12",70,6.457142857142857,142.94285714285715,12.742857142857142,False
@@ -100,15 +98,11 @@ id,mapa,calle,region,mobs,n_mobs,nivel_mob,hp_mob,exp_mob,con_datos
 10003095,Monkey Swamp I,Hidden Street,Victoria Island,"Jr. Necki (nv 21) ×3, Lupin (nv 37) ×28",31,35.45161290322581,1233.032258064516,71.51612903225806,True
 10003096,Monkey Swamp II,Hidden Street,Victoria Island,"Jr. Necki (nv 21) ×3, Lupin (nv 37) ×10, Zombie Lupin (nv 41) ×13",26,37.15384615384615,1432.2307692307693,77.84615384615384,True
 10003097,Monkey Swamp III,Hidden Street,Victoria Island,"Jr. Necki (nv 21) ×11, Zombie Lupin (nv 41) ×31",42,35.76190476190476,1380.6190476190477,75.9047619047619,True
-10003100,B1 Area 1,Line 3 Construction Site,Victoria Island,Super Jr. Necki (nv 200) ×3,3,200.0,9999.0,0.0,False
-10003101,B1 Area 2,Line 3 Construction Site,Victoria Island,Super Stirge (nv 200) ×12,12,200.0,9999.0,0.0,False
 10003102,B1 Subway Depot,Line 3 Construction Site,Victoria Island,Bubbling (nv 15) ×9,9,15.0,259.0,28.0,True
 10003105,B2 Subway Depot,Line 3 Construction Site,Victoria Island,"Jr. Wraith (nv 34) ×12, Jr. Boogie 1 (nv 35) ×1",13,34.07692307692308,1013.7692307692307,66.23076923076923,True
-10003106,B3 Area 1,Line 3 Construction Site,Victoria Island,Super Stirge (nv 200) ×4,4,200.0,9999.0,0.0,False
 10003109,B3 Subway Depot,Line 3 Construction Site,Victoria Island,"Jr. Boogie 1 (nv 35) ×1, Jr. Boogie 2 (nv 35) ×1, Wraith (nv 48) ×10",12,45.833333333333336,2190.8333333333335,113.16666666666667,True
 10003110,The Murky Swamp I,Hidden Street,Victoria Island,"Jr. Necki (nv 21) ×16, Ligator (nv 31) ×17",33,26.151515151515152,571.3030303030303,48.78787878787879,True
 10003111,The Murky Swamp II,Hidden Street,Victoria Island,"Jr. Necki (nv 21) ×12, Ligator (nv 31) ×14",26,26.384615384615383,584.8461538461538,49.23076923076923,True
-10003112,Cabin of the Forsaken,Hidden Street,Victoria Island,Shade (nv 48) ×1,1,48.0,47000.0,488.0,False
 10004010,West Street Corner of Perion,Victoria Road,Victoria Island,"Blue Snail (nv 2) ×10, Stump (nv 5) ×24, Dark Stump (nv 11) ×14, Green Mushroom (nv 14) ×5",53,6.867924528301887,154.16981132075472,13.283018867924529,False
 10004020,West Rocky Mountain I,Victoria Road,Victoria Island,"Red Snail (nv 4) ×22, Stump (nv 5) ×27, Axe Stump (nv 17) ×4",53,5.490566037735849,123.98113207547169,10.830188679245284,False
 10004021,West Rocky Mountain II,Victoria Road,Victoria Island,"Red Snail (nv 4) ×12, Stump (nv 5) ×20, Dark Stump (nv 11) ×10, Axe Stump (nv 17) ×7",49,7.6938775510204085,172.10204081632654,14.89795918367347,False
@@ -159,7 +153,6 @@ id,mapa,calle,region,mobs,n_mobs,nivel_mob,hp_mob,exp_mob,con_datos
 10005020,Deep Forest,Dungeon,Victoria Island,"Snail (nv 1) ×7, Stump (nv 5) ×4, Slime (nv 6) ×15, Dark Stump (nv 11) ×1, Green Mushroom (nv 14) ×8, Horny Mushroom (nv 22) ×6, Dark Axe Stump (nv 23) ×2",43,9.720930232558139,190.32558139534885,18.488372093023255,False
 10005030,Damp Tree-Forest,Dungeon,Victoria Island,"Slime (nv 6) ×13, Octopus (nv 12) ×19, Jr. Necki (nv 21) ×8, Dark Axe Stump (nv 23) ×6",46,13.304347826086957,230.04347826086956,25.282608695652176,False
 10005031,Damp Forest,Dungeon,Victoria Island,"Slime (nv 6) ×2, Octopus (nv 12) ×15, Jr. Necki (nv 21) ×11",28,15.107142857142858,217.39285714285714,28.5,True
-10005044,The Deep Forest of Patience Step 5,Hidden Street,Victoria Island,"Super Jr. Necki (nv 200) ×5, Super Slime (nv 200) ×11",16,200.0,9999.0,0.0,False
 10005050,Sleepy Dungeon I,Dungeon,Victoria Island,"Slime (nv 6) ×4, Octopus (nv 12) ×2, Green Mushroom (nv 14) ×4, Jr. Necki (nv 21) ×1, Horny Mushroom (nv 22) ×10, Curse Eye (nv 33) ×2, Lupin (nv 37) ×2",25,19.4,430.0,36.92,True
 10005051,Sleepy Dungeon II,Dungeon,Victoria Island,"Slime (nv 6) ×9, Green Mushroom (nv 14) ×7, Jr. Necki (nv 21) ×5, Horny Mushroom (nv 22) ×9, Dark Axe Stump (nv 23) ×7, Curse Eye (nv 33) ×2, Lupin (nv 37) ×10",49,21.46938775510204,547.8367346938776,41.44897959183673,True
 10005052,Sleepy Dungeon III,Dungeon,Victoria Island,"Jr. Necki (nv 21) ×4, Curse Eye (nv 33) ×19, Jr. Boogie 1 (nv 35) ×1, Lupin (nv 37) ×12, Dark Stone Golem (nv 58) ×9",45,38.044444444444444,1919.6888888888889,90.0,True
@@ -189,7 +182,6 @@ id,mapa,calle,region,mobs,n_mobs,nivel_mob,hp_mob,exp_mob,con_datos
 10005102,Sanctuary Entrance II,Dungeon,Victoria Island,"Cold Eye (nv 40) ×15, Tauromacis (nv 70) ×4",19,46.31578947368421,3459.0526315789475,138.05263157894737,False
 10005103,Sanctuary Entrance III,Dungeon,Victoria Island,"Cold Eye (nv 40) ×8, Tauromacis (nv 70) ×2, Taurospear (nv 75) ×4",14,54.285714285714285,5996.285714285715,219.28571428571428,False
 10005104,Sanctuary Entrance IV,Dungeon,Victoria Island,"Cold Eye (nv 40) ×5, Tauromacis (nv 70) ×2, Taurospear (nv 75) ×5",12,59.583333333333336,7566.75,270.3333333333333,False
-10005105,The Cursed Sanctuary,Dungeon,Victoria Island,Jr. Balrog (nv 80) ×1,1,80.0,325400.0,2188.0,False
 10006010,Primeval Forest I,Shallow Passage,Victoria Island,"Glowshroom (nv 39) ×8, Aqumander (nv 43) ×9, Echopus (nv 45) ×6",23,42.130434782608695,1852.8260869565217,94.78260869565217,False
 10006020,Primeval Forest II,Shallow Passage,Victoria Island,"Golden Stirge (nv 42) ×6, Aqumander (nv 43) ×4, Echopus (nv 45) ×9",19,43.63157894736842,1863.7368421052631,100.6842105263158,True
 10006022,Hanging Gardens of Rot,Hidden Street,Victoria Island,"Glowshroom (nv 39) ×21, Aqumander (nv 43) ×29, Rafflesia (nv 47) ×19",69,42.88405797101449,1917.8695652173913,98.3623188405797,False
