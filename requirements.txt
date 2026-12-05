@@ -1,0 +1,7 @@
+streamlit>=1.40
+pandas>=2.2
+numpy>=2.0
+# los .joblib solo cargan con la misma versión de scikit-learn con que se entrenaron
+scikit-learn==1.9.1
+joblib>=1.4
+matplotlib>=3.8
