@@ -9,26 +9,27 @@ mapa del juego, predicen:
 Los datos son mediciones reales de EXP/h de jugadores, tomadas con el overlay **MCWO** (mcwo.app), unidas
 a los datos de mapas y mobs del juego. La app web está hecha con **Streamlit**.
 
-## Resultados
+## Resultados (20 % de los datos como prueba)
 
-| Tarea | Mejor modelo | Métrica en test | Sin ML (mediana del grupo) |
-|---|---|---|---|
-| Regresión (EXP/h) | Random Forest | R² 0,888 · MAE ±10 211 EXP/h | R² 0,869 |
-| Clasificación (recomendado) | Random Forest | F1 0,941 | — |
+| Regresión (EXP/h) | R² | MAE (EXP/h) |
+|---|---|---|
+| Polynomial Regression (grado 2) | 0,850 | 12 225 |
+| Decision Tree Regressor | 0,876 | 10 694 |
+| **Random Forest Regressor** | **0,881** | **10 465** |
 
-En mapas que el modelo nunca vio generalizan mejor la **Regresión Lineal** (R² 0,725) y la **Regresión
-Logística** (F1 0,393). Por eso la app usa el Random Forest en mapas con datos y la lineal o la logística
-en mapas sin datos.
+| Clasificación (recomendado) | Accuracy | F1 |
+|---|---|---|
+| Logistic Regression | 0,762 | 0,520 |
+| Decision Tree Classifier | 0,920 | 0,808 |
+| **Random Forest Classifier** | **0,963** | **0,902** |
 
-### Situación actual del juego
+- La EXP/h está muy sesgada: los modelos de regresión aprenden `log(1 + exp_hr)`.
+- La EXP/h sube en curva con el nivel y luego se aplana (hoy los mobs llegan hasta ~nivel 61): por eso
+  la polinomial y no una recta.
+- Solo ~1 de cada 6 filas es «recomendado»: en clasificación se elige por **F1** y se usa
+  `class_weight="balanced"`.
 
-Los mobs llegan hoy hasta ~nivel 61, así que desde el nivel ~70 la EXP/h se aplana. La app lo tiene en cuenta:
-- a niveles altos, la búsqueda de «mejores mapas» baja su límite inferior para tener al menos 10 candidatos;
-- en mapas sin datos, la lineal y la logística reciben como mucho el último nivel con ≥ 100 jugadores medidos
-  (hoy el 69), para no extrapolar hacia arriba;
-- el catálogo excluye jump quests y mapas de solo jefe.
-
-Si el juego añade mobs más fuertes, hay que reentrenar con datos nuevos.
+La app muestra la predicción de los tres modelos de cada tipo, uno al lado del otro.
 
 ## Estructura
 
@@ -36,11 +37,10 @@ Si el juego añade mobs más fuertes, hay que reentrenar con datos nuevos.
 data/raw/           datos originales (no se modifican)
 data/processed/     dataset.csv (13 361 filas) y catalogo_mapas.csv (212 mapas)
 notebooks/          01 dataset · 02 EDA · 03 regresión · 04 clasificación (ya ejecutados)
-models/             modelos entrenados (.joblib, Pipeline de scikit-learn)
+models/             los 6 modelos entrenados (.joblib, Pipeline de scikit-learn)
 informe/capturas/   gráficos para el informe
 app.py              punto de entrada de Streamlit (menú con 2 páginas)
 paginas/            página de clasificación y página de regresión
-utils.py            carga de datos y modelos, formulario y fila de entrada
 ```
 
 | Columna | Qué es |

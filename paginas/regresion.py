@@ -1,38 +1,50 @@
-"""Página 2: Modelo de Regresión (¿cuánta EXP/h ganaré en este mapa?)."""
-import numpy as np
 import streamlit as st
+from joblib import load
+import pandas as pd
+import numpy as np
 
-from utils import cargar_datos, cargar_modelos, confianza, fila_entrada, formulario, nivel_tope_lineal
+# Cargar los modelos
+modelos = {
+    "Polynomial Regression": load("models/Polynomial Regression.joblib"),
+    "Decision Tree Regressor": load("models/Decision Tree Regressor.joblib"),
+    "Random Forest Regressor": load("models/Random Forest Regressor.joblib")
+}
 
-st.title("🍁 ¿Cuánta EXP ganaré en este mapa?")
-st.caption("Modelo de regresión entrenado con EXP/h real de jugadores de MapleStory Classic (datos: MCWO).")
+# Mapas del juego (con los datos de sus mobs) y jobs de cada clase
+catalogo = pd.read_csv("data/processed/catalogo_mapas.csv").fillna({"calle": ""}).sort_values("nivel_mob")
+catalogo["etiqueta"] = catalogo["mapa"] + "  ·  " + catalogo["calle"]      # hay mapas con el mismo nombre en calles distintas
+dataset = pd.read_csv("data/processed/dataset.csv")
 
-catalogo, dataset, tabla_exp = cargar_datos()
-modelos = cargar_modelos()
+st.title("Predicción de EXP por hora")
 
-m, clase, job, modo_entrenamiento, nivel, pulsado = formulario(catalogo, dataset, "reg")
+# Formulario
+etiqueta = st.selectbox("Mapa", catalogo["etiqueta"], key="mapa_reg")
+mapa = catalogo[catalogo["etiqueta"] == etiqueta].iloc[0]
+st.caption(f"Mobs: {mapa['mobs']}")
 
-if pulsado:
-    X = fila_entrada(m, clase, job, modo_entrenamiento, nivel)
-    # la lineal no sabe que la EXP/h se aplana a niveles altos: se le pasa como mucho el último nivel con datos
-    X_lineal = fila_entrada(m, clase, job, modo_entrenamiento, min(nivel, nivel_tope_lineal(dataset)))
-    # Mapa con datos → Random Forest (el mejor en mapas conocidos).
-    # Mapa sin datos → Regresión Lineal (generaliza mejor a mapas nuevos; ver notebook 03, sección 6).
-    if m["con_datos"]:
-        modelo, nombre = modelos["regresion"], modelos["info_reg"]["modelo"]
-    else:
-        modelo, nombre, X = modelos["regresion_lineal"], "Regresión Lineal", X_lineal
-    exp_h = float(np.expm1(modelo.predict(X)[0]))
-    conf, n = confianza(m, dataset, clase, job, modo_entrenamiento, nivel)
-    mae = modelos["info_reg"]["metricas"]["MAE (EXP/h)"]
+clase = st.selectbox("Clase", sorted(dataset["clase"].unique()), key="clase_reg")
+job = st.selectbox("Job", sorted(dataset[dataset["clase"] == clase]["job"].unique()), key="job_reg")
+nivel = st.number_input("Nivel (10 - 88)", min_value=10, max_value=88, value=34, key="nivel_reg")
+modo = st.radio("Modo de entrenamiento", ["solo", "party"], horizontal=True, key="modo_reg")
 
-    st.subheader("3. Resultado")
-    c1, c2 = st.columns(2)
-    c1.metric("EXP por hora estimada", f"{exp_h:,.0f}")
-    if nivel in tabla_exp and exp_h > 0:
-        horas = tabla_exp[nivel] / exp_h
-        c2.metric(f"Horas para subir del {nivel} al {nivel + 1}", f"{horas:.1f} h")
-    st.caption(f"Confianza: **{conf}** ({n} jugadores parecidos medidos en este mapa) · modelo: {nombre} · "
-               f"error medio del modelo en test: ±{mae:,.0f} EXP/h")
-    if conf == "baja":
-        st.warning("Nadie ha medido este mapa: el valor es una extrapolación del modelo, tómalo como orientativo.")
+if st.button("Predecir con los modelos"):
+    input_data = pd.DataFrame({
+        "nivel_central": [nivel],
+        "n_mobs": [mapa["n_mobs"]],
+        "nivel_mob": [mapa["nivel_mob"]],
+        "hp_mob": [mapa["hp_mob"]],
+        "exp_mob": [mapa["exp_mob"]],
+        "dif_nivel": [mapa["nivel_mob"] - nivel],
+        "exp_por_hp": [mapa["exp_mob"] / mapa["hp_mob"]],
+        "clase": [clase],
+        "job": [job],
+        "modo_entrenamiento": [modo]
+    })
+
+    resultados = []
+    for nombre_modelo, modelo in modelos.items():
+        pred = np.expm1(modelo.predict(input_data))      # el modelo predice log(1 + EXP/h)
+        resultados.append({"Modelo": nombre_modelo, "EXP por hora": f"{pred[0]:,.0f}"})
+
+    st.subheader("Resultados de la predicción")
+    st.table(pd.DataFrame(resultados))
