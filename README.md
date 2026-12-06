@@ -4,10 +4,12 @@ Modelos de **regresión** y **clasificación** que, para un personaje (clase, jo
 mapa del juego, predicen:
 
 - **cuánta EXP por hora** ganará en ese mapa (regresión);
-- **si el mapa es de los mejores para él**, es decir, si está en el top 3 de su grupo (clasificación).
+- **si el mapa es de los mejores para él**, es decir, si está en el top 5 de su grupo (clasificación).
 
 Los datos son mediciones reales de EXP/h de jugadores, tomadas con el overlay **MCWO** (mcwo.app), unidas
 a los datos de mapas y mobs del juego. La app web está hecha con **Streamlit**.
+
+**App publicada:** https://compass-ms.streamlit.app
 
 ## Resultados (20 % de los datos como prueba)
 
@@ -19,14 +21,14 @@ a los datos de mapas y mobs del juego. La app web está hecha con **Streamlit**.
 
 | Clasificación (recomendado) | Accuracy | F1 |
 |---|---|---|
-| Logistic Regression | 0,762 | 0,520 |
-| Decision Tree Classifier | 0,920 | 0,808 |
-| **Random Forest Classifier** | **0,963** | **0,902** |
+| Logistic Regression | 0,764 | 0,649 |
+| Decision Tree Classifier | 0,920 | 0,871 |
+| **Random Forest Classifier** | **0,971** | **0,951** |
 
 - La EXP/h está muy sesgada: los modelos de regresión aprenden `log(1 + exp_hr)`.
 - La EXP/h sube en curva con el nivel y luego se aplana (hoy los mobs llegan hasta ~nivel 61): por eso
   la polinomial y no una recta.
-- Solo ~1 de cada 6 filas es «recomendado»: en clasificación se elige por **F1** y se usa
+- Solo ~3 de cada 10 filas son «recomendado»: en clasificación se elige por **F1** y se usa
   `class_weight="balanced"`.
 
 La app muestra la predicción de los tres modelos de cada tipo, uno al lado del otro.
@@ -50,7 +52,7 @@ paginas/            página de clasificación y página de regresión
 | `modo_entrenamiento` | `solo` o `party` |
 | `nivel_central` | Centro de la ventana de niveles (13, 20, 27…) |
 | `exp_hr` | EXP por hora del jugador (objetivo de la regresión) |
-| `recomendado` | 1 si el mapa está en el top 3 de su grupo (objetivo de la clasificación) |
+| `recomendado` | 1 si el mapa está en el top 5 de su grupo (objetivo de la clasificación) |
 
 ## Ejecutar en local
 
